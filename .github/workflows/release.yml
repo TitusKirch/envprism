@@ -3,7 +3,7 @@
 # Caller stub. release-please and the npm publish both live in
 # kirchDev/workflows; this file carries the triggers and composes the two.
 
-name: Release Please
+name: Release
 
 on:
   push:
