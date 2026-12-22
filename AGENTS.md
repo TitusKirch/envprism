@@ -39,4 +39,4 @@ TUI env file manager: discovers `.env*` files and shows them as a keys × files 
 
 - Lint and format are oxlint and oxfmt (`.oxlintrc.json`, `.oxfmtrc.json`), not ESLint/Prettier.
 - Conventional Commits with a lowercase subject, enforced by commitlint on `commit-msg`; lint-staged runs on `pre-commit`. Never `--no-verify` unless asked.
-- Branch off `dev` and target PRs at `dev`. release-please on `main` versions from the commits; only `feat` and `fix` cut a release.
+- Branch off `dev` and target PRs at `dev`. bumpthis on `main` versions from the commits; only `feat` and `fix` cut a release.
