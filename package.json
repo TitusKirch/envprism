@@ -4,6 +4,7 @@
   "version": "0.3.1",
   "description": "TUI-based env file manager — refract one set of variables into many environment views.",
   "keywords": [
+    "bumpthis",
     "bun",
     "cli",
     "commitlint",
@@ -17,7 +18,6 @@
     "oxfmt",
     "oxlint",
     "pnpm",
-    "release-please",
     "tui"
   ],
   "homepage": "https://github.com/TitusKirch/envprism#readme",
