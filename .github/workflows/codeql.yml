@@ -20,4 +20,4 @@ jobs:
       packages: read
       actions: read
       contents: read
-    uses: kirchDev/workflows/.github/workflows/_codeql.yml@e3abe515daa69d2a65794a96608d698daaf389ce # v0.19.1
+    uses: kirchDev/workflows/.github/workflows/_codeql.yml@ef5ac81fb15daa8306e1e18b3b791e5b59e926a6 # v0.21.0
