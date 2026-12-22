@@ -1,0 +1,56 @@
+# yaml-language-server: $schema=https://json.schemastore.org/github-workflow.json
+
+# Caller stub. bumpthis and the npm publish both live in
+# kirchDev/workflows; this file carries the triggers and composes the two.
+
+name: Release
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  # Prepares the release PR, or publishes the one merged at this push. The
+  # Release App key comes from the `release` environment, which admits only main.
+  # A called workflow sees an environment secret only if the caller names it.
+  release:
+    name: Prepare or publish release
+    permissions:
+      contents: read
+      pull-requests: read
+    uses: kirchDev/bumpthis/.github/workflows/reusable-release.yml@3b1af2c628e6a3e866888f04c92463b825495399 # bumpthis-v0.10.0
+    with:
+      cli-tag: bumpthis-v0.10.0
+      environment: release
+    secrets:
+      RELEASE_APP_PRIVATE_KEY: ${{ secrets.RELEASE_APP_PRIVATE_KEY }}
+
+  publish-release:
+    name: Publish stable release
+    needs: release
+    if: needs.release.outputs.release-created == 'true'
+    permissions:
+      contents: read
+      # npm Trusted Publishing (OIDC) and the provenance attestation. No
+      # NPM_TOKEN exists in this repo; npm verifies this workflow against the
+      # trusted publisher configured on the package.
+      id-token: write
+    uses: kirchDev/workflows/.github/workflows/_publish-npm.yml@ef5ac81fb15daa8306e1e18b3b791e5b59e926a6 # v0.21.0
+    with:
+      tag-name: ${{ needs.release.outputs.tag-name }}
+
+  publish-prerelease:
+    name: Publish prerelease
+    # Skip the merges of the release pull request.
+    if: >-
+      ${{
+        github.ref_name == 'main'
+        && !startsWith(github.event.head_commit.message, 'chore: release')
+      }}
+    permissions:
+      contents: read
+      id-token: write
+    uses: kirchDev/workflows/.github/workflows/_publish-npm.yml@ef5ac81fb15daa8306e1e18b3b791e5b59e926a6 # v0.21.0
+    with:
+      prerelease: true
